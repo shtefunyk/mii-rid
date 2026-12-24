@@ -1,0 +1,39 @@
+name: Перевірка збірки
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Без даних справжніх родин
+        shell: bash
+        run: |
+          node -e "for (const f of ['people','private']) { const p = require('./data/' + f + '.json').people; if (Object.keys(p).length) { console.error('data/' + f + '.json має бути порожнім: не викладай даних своєї родини'); process.exit(1) } }"
+          test -z "$(git ls-files inbox notes data/img data/img-private | grep -v .gitkeep)"
+      - name: Збірка (Windows)
+        if: runner.os == 'Windows'
+        shell: cmd
+        run: |
+          powershell -ExecutionPolicy Bypass -File build.ps1 || exit /b 1
+          powershell -ExecutionPolicy Bypass -File build.ps1 demo || exit /b 1
+      - name: Збірка (Mac і Linux)
+        if: runner.os != 'Windows'
+        run: |
+          bash build.sh
+          bash build.sh demo
+      - name: Сайт зібрано цілим
+        shell: bash
+        run: |
+          for f in out/public.html out/full.html out/demo/public.html out/demo/full.html; do
+            test -s "$f"; grep -q 'id="d-people"' "$f"; grep -q '</html>' "$f"
+            if grep -q '<!-- @' "$f"; then echo "$f: лишилася незамінена мітка"; exit 1; fi
+          done
+          grep -q 'Гайов' out/demo/public.html

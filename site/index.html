@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Мій рід</title>
+<meta name="claude:search" content="Інтерактивне родове дерево: предки, картки людей, рід у числах, хронологія, карта місць, гіпотези, журнал пошуку й джерела.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Jura:wght@600;700&display=swap">
+<!-- @style -->
+</head><body>
+<header>
+<a class="logo" href="#tree">Мій рід</a>
+<nav id="nav" aria-label="Розділи"></nav>
+<div class="find"><label for="q">Знайти</label><input id="q" type="search" placeholder="ім’я або прізвище" autocomplete="off"><div id="hits" hidden></div></div>
+</header>
+<main>
+<section class="view" id="v-tree" aria-label="Дерево роду">
+<div id="stage"><div id="world"></div></div>
+<button class="side l" id="s-l"><span class="ar"></span>Татова сторона</button><button class="side r" id="s-r">Мамина сторона<span class="ar"></span></button>
+<div class="modes" role="group" aria-label="Вигляд дерева"><button id="m-tree" aria-pressed="true">Дерево</button><button id="m-kolo" aria-pressed="false">Коло</button></div>
+<a class="today" id="td-chip" href="#today" hidden></a>
+<div class="legend"><span class="how">зафарбовано: є документ</span><span class="how">біле: зі слів родини</span><span class="how">пунктир: гіпотеза</span></div>
+<div class="ctl"><button id="z-all">Увесь рід</button><button id="z-me">До мене</button><button id="z-out" aria-label="Віддалити">−</button><button id="z-in" aria-label="Наблизити">+</button></div>
+</section>
+<section class="view page" id="v-family" aria-label="Родина"><div class="tabs" id="ft"></div><div id="fam"></div><div id="ppl" hidden></div></section>
+<section class="view page" id="v-numbers" aria-label="Числа й факти"><div class="tabs" id="nt"></div><div id="num"></div></section>
+<section class="view page" id="v-history" aria-label="Історія"><div class="tabs" id="ht"></div><div id="hist"></div></section>
+<section class="view page" id="v-places" aria-label="Місця"><div class="tabs" id="pt"></div><div id="plc"></div></section>
+<section class="view page" id="v-research" aria-label="Дослідження"><div class="tabs" id="rt"></div><div id="res"></div></section>
+<p id="wait">Завантажую рід…</p>
+</main>
+<aside id="card" aria-label="Картка людини" tabindex="-1" hidden></aside>
+<!-- @data -->
+<!-- @app -->
+</body></html>

@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": ["Bash(bash build.sh)", "Bash(bash build.sh demo)"],
+    "ask": ["Bash(git commit *)", "Bash(git push *)", "PowerShell(git commit *)", "PowerShell(git push *)"],
+    "deny": ["Read(~/.ssh/**)", "Read(~/.aws/**)", "Read(~/.gnupg/**)", "Read(~/Library/Keychains/**)", "Read(~/**/.env)"],
+    "blockWritesOutsideWorkingDirectories": true,
+    "disableBypassPermissionsMode": "disable"
+  }
+}
