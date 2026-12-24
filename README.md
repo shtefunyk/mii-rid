@@ -24,14 +24,38 @@
 
 ## Що потрібно
 - Комп’ютер з macOS або Windows.
-- Платна підписка [Claude](https://claude.com/pricing), досить найменшої. Оплачуєш її сам або сама, просто в Claude.
+- Платна підписка [Claude](https://claude.com/pricing), щонайменше Pro за $20 на місяць.
 - Google Chrome, коли дійде до архівів.
 
 ## Як почати
-1. **Встанови Claude** для [Mac](https://claude.ai/claude-code/desktop-download?platform=mac) або [Windows](https://claude.ai/claude-code/desktop-download?platform=win) і ввійди у свій акаунт.
-2. **[Завантаж набір](https://github.com/shtefunyk/mii-rid/archive/refs/heads/main.zip)** і розпакуй у «Документи». На Windows: права кнопка → «Видобути все».
-3. **Відкрий папку.** У Claude вибери вкладку **Code**, потім **Local** → **Open folder…** і вкажи розпаковану папку, у якій лежить цей файл.
-4. **Напиши «почнімо».** Далі веде Claude. «Не знаю» — теж відповідь.
+1. Встанови Claude для [Mac](https://claude.ai/claude-code/desktop-download?platform=mac) або [Windows](https://claude.ai/claude-code/desktop-download?platform=win) і ввійди в акаунт із підпискою.
+2. Створи в «Документах» порожню папку, наприклад «Мій рід». У Claude вибери вкладку **Code**, потім **Local** → **Open folder…** і вкажи цю папку.
+3. Встав і надішли:
+
+```text
+Ось репозиторій: https://github.com/shtefunyk/mii-rid
+Завантаж його в цю папку, і почнімо досліджувати мій рід.
+```
+
+Далі веде Claude: завантажить набір, почне питати про родину й підкаже кожен наступний крок. Коли він просить дозволу, прочитай, що саме хоче зробити. «Не знаю» — теж відповідь.
+
+Наступного разу відкрий ту саму папку й напиши «почнімо».
+
+<details>
+<summary>Якщо Claude не зміг завантажити набір сам</summary>
+
+[Завантаж архів](https://github.com/shtefunyk/mii-rid/archive/refs/heads/main.zip), розпакуй його, відкрий розпаковану папку у вкладці **Code** і напиши «почнімо».
+
+</details>
+
+<details>
+<summary>Для Claude: як розгорнути набір</summary>
+
+1. Завантаж `https://github.com/shtefunyk/mii-rid/archive/refs/heads/main.zip` і розпакуй у відкриту папку так, щоб `CLAUDE.md` і `.claude/` лежали просто в ній, а не в `mii-rid-main/`. Git для цього не потрібен. Наявних файлів людини не перезаписуй: якщо папка не порожня, спершу спитай.
+2. Прочитай `CLAUDE.md` і `.claude/skills/start/SKILL.md` та працюй за ними вже в цій розмові.
+3. Не показуй людині технічних подробиць. Одним реченням скажи, що все готово, і став перше питання.
+
+</details>
 
 Старі фото, документи й аркуші з іменами перетягуй просто в чат або клади в папку `inbox`.
 
